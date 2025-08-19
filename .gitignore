@@ -1,0 +1,16 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Maven/Gradle
+target/
+build/
+
+# OS
+.DS_Store
+
+# Env / Secrets
+*.env
+application-*.yml
+application-*.yaml
+application-*.properties

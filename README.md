@@ -302,6 +302,16 @@ controller/AppController.java
         userClickRepository.save(anUserClick().userClickKey(anUserClickKey().withUserName(userName).withClickTime(new Date()).build())
         .tiny(tiny).longUrl(tinyRequest.getLongUrl()).build());
 ```
-commit - with cassandra
+commit - with cassandra  
+spaerwe version for controller/AppController
+
+@RequestMapping(value = "/user/{name}/clicks", method = RequestMethod.GET)
+public List<UserClickOut> getUserClicks(@PathVariable String name)
+{
+var userClicks = createStreamFromIterator( userClickRepository.findByUserName(name).iterator())
+.map(userClick -> UserClickOut.of(userClick))
+.collect(Collectors.toList());
+return userClicks;
+}
 
 
